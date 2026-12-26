@@ -1213,6 +1213,53 @@ button {
   color: #463a35;
 }
 
+.discount-banner {
+  margin-top: 24px;
+  background: var(--espresso);
+  color: var(--rose-light);
+  padding: 12px 26px;
+  border-radius: 28px;
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2.2vw, 24px);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.qr-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 22px;
+}
+
+.qr-card {
+  background: var(--espresso);
+  padding: 14px 14px 12px;
+  text-align: center;
+  width: 196px;
+}
+
+.qr-img-wrap {
+  background: #ffffff;
+  padding: 8px;
+}
+
+.qr-img-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.qr-label {
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--rose-light);
+}
+
 .contact-box {
   width: 100%;
   max-width: 920px;
