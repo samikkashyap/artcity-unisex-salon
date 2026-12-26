@@ -1,109 +1,81 @@
 /* ============================================================
-   ARTCITY UNISEX SALON — Fast Lightweight UI Controller
+   ARTCITY UNISEX SALON — Zero-Jank Fast UI Controller
    ============================================================ */
 
 (() => {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* -------------------- 1. LIGHTWEIGHT STAGGER & REVEALS -------------------- */
-  document.querySelectorAll('.stagger-group').forEach((group) => {
-    Array.from(group.children).forEach((child, idx) => {
-      if (!child.style.transitionDelay) {
-        child.style.transitionDelay = `${Math.min(idx * 35, 175)}ms`;
+  /* -------------------- 1. SMOOTH ANCHOR SCROLL -------------------- */
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const id = anchor.getAttribute('href').slice(1);
+      const target = id ? document.getElementById(id) : null;
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
       }
     });
   });
 
-  function animateCounters(scope) {
-    scope.querySelectorAll('.counter').forEach((el) => {
-      if (el.dataset.counted === '1') return;
-      el.dataset.counted = '1';
-      const target = parseInt(el.dataset.target || '0', 10);
-      if (prefersReduced) {
-        el.textContent = target;
-        return;
-      }
-      const duration = 700;
-      const start = performance.now();
-      const tick = (now) => {
-        const p = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(target * eased);
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    });
-  }
-
-  const revealTargets = Array.from(
-    document.querySelectorAll('.reveal-up, .reveal-fade, .reveal-scale, .reveal-curtain, .line-inner')
-  );
-
-  if (!prefersReduced) {
-    document.body.classList.add('js-anim');
-  }
-
-  const revealInViewport = () => {
-    const vh = window.innerHeight || document.documentElement.clientHeight;
-    revealTargets.forEach((el) => {
-      if (el.classList.contains('in')) return;
-      const r = el.getBoundingClientRect();
-      if (r.top < vh + 220 && r.bottom > -120) {
-        el.classList.add('in');
-      }
-    });
-    document.querySelectorAll('.slide').forEach((s) => {
-      const r = s.getBoundingClientRect();
-      if (r.top < vh + 120 && r.bottom > -80) {
-        animateCounters(s);
-      }
-    });
-  };
-
-  if ('IntersectionObserver' in window && !prefersReduced) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in');
-            if (entry.target.classList.contains('slide')) {
-              animateCounters(entry.target);
-            }
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.01, rootMargin: '200px 0px 200px 0px' }
-    );
-    revealTargets.forEach((el) => observer.observe(el));
-    document.querySelectorAll('.slide').forEach((s) => observer.observe(s));
-  } else {
-    revealTargets.forEach((el) => el.classList.add('in'));
-  }
-
-  window.addEventListener('scroll', revealInViewport, { passive: true });
-  window.addEventListener('resize', revealInViewport, { passive: true });
-  window.addEventListener('hashchange', () => setTimeout(revealInViewport, 50));
-  revealInViewport();
-
-  /* -------------------- 2. SCROLL PROGRESS + NAV SPY -------------------- */
+  /* -------------------- 2. SCROLL PROGRESS (CACHED, ZERO REFLOW) -------------------- */
   const progressBar = document.getElementById('scrollProgress');
   const siteNav = document.getElementById('siteNav');
   const navLinks = Array.from(document.querySelectorAll('.nav-link'));
   const slides = Array.from(document.querySelectorAll('.slide'));
 
-  const updateScrollUI = () => {
-    const scrollTop = window.scrollY;
-    const docH = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+  let docH = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+  let rafId = 0;
+
+  const measureHeight = () => {
+    docH = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+  };
+
+  const paintScroll = () => {
+    rafId = 0;
+    const y = window.scrollY;
     if (progressBar) {
-      progressBar.style.width = `${(scrollTop / docH) * 100}%`;
+      const ratio = Math.min(Math.max(y / docH, 0), 1);
+      progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
     if (siteNav) {
-      siteNav.classList.toggle('scrolled', scrollTop > 20);
+      siteNav.classList.toggle('scrolled', y > 20);
     }
   };
-  window.addEventListener('scroll', updateScrollUI, { passive: true });
-  updateScrollUI();
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!rafId) rafId = requestAnimationFrame(paintScroll);
+    },
+    { passive: true }
+  );
+  window.addEventListener('resize', () => {
+    measureHeight();
+    paintScroll();
+  }, { passive: true });
+  window.addEventListener('load', () => {
+    measureHeight();
+    paintScroll();
+  });
+
+  /* -------------------- 3. NAV SPY & ONE-SHOT COUNTERS -------------------- */
+  const animateCounter = (el) => {
+    if (el.dataset.counted === '1') return;
+    el.dataset.counted = '1';
+    const target = parseInt(el.dataset.target || '0', 10);
+    if (prefersReduced) {
+      el.textContent = target;
+      return;
+    }
+    const duration = 600;
+    const start = performance.now();
+    const tick = (now) => {
+      const p = Math.min((now - start) / duration, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
 
   if ('IntersectionObserver' in window) {
     const spyObserver = new IntersectionObserver(
@@ -114,15 +86,16 @@
             navLinks.forEach((link) => {
               link.classList.toggle('active', link.dataset.section === id);
             });
+            entry.target.querySelectorAll('.counter').forEach(animateCounter);
           }
         });
       },
-      { threshold: 0.35 }
+      { threshold: 0.25 }
     );
     slides.forEach((s) => spyObserver.observe(s));
   }
 
-  /* -------------------- 3. BUTTON RIPPLE -------------------- */
+  /* -------------------- 4. BUTTON RIPPLE -------------------- */
   document.querySelectorAll('.btn-dark, .btn-outline').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       const rect = btn.getBoundingClientRect();
@@ -137,7 +110,7 @@
     });
   });
 
-  /* -------------------- 4. MOBILE DRAWER -------------------- */
+  /* -------------------- 5. MOBILE DRAWER -------------------- */
   const burger = document.getElementById('menuBurger');
   const drawer = document.getElementById('mobileDrawer');
   const closeDrawer = () => {
@@ -158,7 +131,7 @@
     link.addEventListener('click', closeDrawer);
   });
 
-  /* -------------------- 5. WOMEN'S GALLERY FILTER -------------------- */
+  /* -------------------- 6. WOMEN'S GALLERY FILTER -------------------- */
   const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
   const womensCards = Array.from(document.querySelectorAll('#womensGrid .photo-card'));
   filterBtns.forEach((btn) => {
@@ -167,14 +140,13 @@
       btn.classList.add('active');
       const cat = btn.dataset.filter;
       womensCards.forEach((card) => {
-        const show = cat === 'all' || card.dataset.category === cat;
-        card.classList.toggle('is-hidden', !show);
-        if (show) card.classList.add('in');
+        card.classList.toggle('is-hidden', !(cat === 'all' || card.dataset.category === cat));
       });
+      measureHeight();
     });
   });
 
-  /* -------------------- 6. FULLSCREEN LIGHTBOX -------------------- */
+  /* -------------------- 7. FULLSCREEN LIGHTBOX -------------------- */
   const lightbox = document.getElementById('lightbox');
   const lbImg = document.getElementById('lbImg');
   const lbCap = document.getElementById('lbCap');
@@ -242,7 +214,7 @@
     if (Math.abs(dx) > 50) stepLightbox(dx > 0 ? -1 : 1);
   }, { passive: true });
 
-  /* -------------------- 7. COPY CONTACT TOAST -------------------- */
+  /* -------------------- 8. COPY CONTACT TOAST -------------------- */
   const toast = document.getElementById('toast');
   let toastTimer = null;
   const showToast = (msg) => {

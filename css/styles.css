@@ -35,7 +35,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: var(--cocoa);
   font-size: 16px;
   overflow-x: clip;
@@ -70,153 +69,18 @@ button {
   background: none;
 }
 
-/* ==================== PRELOADER ==================== */
-.preloader {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background-color: var(--espresso);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.85s var(--ease-luxury), opacity 0.5s ease 0.2s, visibility 0.85s ease;
-}
-
-.preloader.done {
-  transform: translateY(-100%);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.preloader-inner {
-  text-align: center;
-}
-
-.preloader-logo {
-  width: 120px;
-  height: 120px;
-  margin: 0 auto 20px;
-  object-fit: contain;
-  animation: gentlePulse 1.4s ease-in-out infinite;
-}
-
-.preloader-label {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 5px;
-  text-transform: uppercase;
-  color: var(--rose-light);
-  margin-bottom: 18px;
-}
-
-.preloader-bar {
-  width: 200px;
-  height: 2px;
-  background: #3a2f2b;
-  overflow: hidden;
-  margin: 0 auto;
-}
-
-.preloader-fill {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: var(--rose-light);
-  transform-origin: left center;
-  animation: loadSweep 0.85s var(--ease-luxury) forwards;
-}
-
-@keyframes loadSweep {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
-@keyframes gentlePulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.06); }
-}
-
-/* ==================== SCROLL PROGRESS ==================== */
+/* ==================== SCROLL PROGRESS (GPU scaleX, zero reflow) ==================== */
 .scroll-progress {
   position: fixed;
   top: 0;
   left: 0;
+  right: 0;
   height: 3px;
-  width: 0%;
   background: linear-gradient(90deg, var(--rose), var(--rose-light), var(--cream));
+  transform-origin: left center;
+  transform: scaleX(0);
   z-index: 1200;
-  transition: width 0.08s linear;
-}
-
-/* ==================== CUSTOM CURSOR (DESKTOP ONLY) ==================== */
-.cursor-dot,
-.cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
   pointer-events: none;
-  z-index: 9000;
-  transform: translate(-50%, -50%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.cursor-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--rose);
-}
-
-.cursor-ring {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1.5px solid var(--rose-light);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: width 0.3s var(--ease-snap), height 0.3s var(--ease-snap), background-color 0.25s ease, border-color 0.25s ease, opacity 0.3s ease;
-}
-
-.cursor-text {
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  color: var(--espresso);
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-body.has-cursor .cursor-dot,
-body.has-cursor .cursor-ring {
-  opacity: 1;
-}
-
-body.cursor-hover .cursor-ring {
-  width: 54px;
-  height: 54px;
-  border-color: var(--rose);
-  background: rgba(220, 174, 179, 0.16);
-}
-
-body.cursor-view .cursor-ring {
-  width: 72px;
-  height: 72px;
-  background: var(--rose-pill);
-  border-color: var(--rose-pill);
-}
-
-body.cursor-view .cursor-text {
-  opacity: 1;
-}
-
-@media (hover: none), (pointer: coarse) {
-  .cursor-dot,
-  .cursor-ring {
-    display: none !important;
-  }
 }
 
 /* ==================== STICKY NAVIGATION ==================== */
@@ -585,7 +449,7 @@ body.cursor-view .cursor-text {
   height: 100%;
   object-fit: cover;
   object-position: center center;
-  transition: transform 0.75s var(--ease-luxury);
+  transition: transform 0.3s ease;
 }
 
 .img-frame:hover img { transform: scale(1.06); }
@@ -745,12 +609,6 @@ body.cursor-view .cursor-text {
 .cover-logo-wrap {
   width: clamp(150px, 22vw, 240px);
   flex-shrink: 0;
-  animation: floatSlow 5.5s ease-in-out infinite;
-}
-
-@keyframes floatSlow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
 }
 
 .cover-photos {
@@ -778,6 +636,7 @@ body.cursor-view .cursor-text {
   padding: 14px 0;
   overflow: hidden;
   white-space: nowrap;
+  contain: layout paint;
 }
 
 .marquee-track {
@@ -1529,53 +1388,14 @@ body.cursor-view .cursor-text {
   transform: translateX(-50%) translateY(0);
 }
 
-/* ==================== LIGHTWEIGHT SCROLL REVEALS ==================== */
+/* ==================== INSTANT VISIBILITY (ZERO SCROLL LAG) ==================== */
 .line-mask {
   display: block;
-  overflow: hidden;
   padding-bottom: 4px;
 }
 
 .line-inner {
   display: inline-block;
-  transform: translateY(0);
-  transition: transform 0.45s var(--ease-luxury);
-}
-
-.reveal-up,
-.reveal-fade,
-.reveal-scale,
-.reveal-curtain {
-  transition: opacity 0.38s ease, transform 0.42s var(--ease-luxury);
-}
-
-body.js-anim .line-inner:not(.in) {
-  transform: translateY(28%);
-}
-
-/* Photo cards are always visible instantly on scroll (no blank fade-in lag) */
-body.js-anim .reveal-up:not(.in) {
-  opacity: 0;
-  transform: translateY(14px);
-}
-
-body.js-anim .reveal-curtain:not(.in) {
-  opacity: 1;
-  transform: none;
-}
-
-body.js-anim .reveal-fade:not(.in) {
-  opacity: 0;
-}
-
-body.js-anim .reveal-scale:not(.in) {
-  opacity: 0;
-  transform: scale(0.94);
-}
-
-.in {
-  opacity: 1;
-  transform: none;
 }
 
 [data-delay="1"] { transition-delay: 0.08s; }

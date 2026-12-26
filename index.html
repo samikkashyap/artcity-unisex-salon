@@ -11,10 +11,13 @@
   <meta name="theme-color" content="#1b1513">
   <link rel="icon" type="image/png" href="assets/logo/artcity-logo.png">
 
-  <!-- Editorial Typography -->
+  <link rel="preload" as="image" href="assets/images/founder-portrait.jpg" fetchpriority="high">
+
+  <!-- Editorial Typography (non-blocking for instant paint) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
 
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -26,7 +29,7 @@
   <!-- Sticky Glassmorphic Navigation -->
   <header class="site-nav" id="siteNav">
     <a href="#intro" class="nav-brand">
-      <img src="assets/logo/artcity-logo.png" alt="Artcity Salon">
+      <img src="assets/logo/artcity-logo.png" alt="Artcity Salon" width="280" height="280">
       <span>Artcity Salon</span>
     </a>
 
@@ -79,7 +82,7 @@
         <div class="intro-hero">
           <div class="intro-photo-card tilt-card reveal-curtain" data-parallax="0.06">
             <div class="img-frame intro-photo-wrap lightbox-trigger" data-caption="Artcity Unisex Salon — Founder & Lead Stylist">
-              <img src="assets/images/founder-portrait.jpg" alt="Artcity Salon Founder and Lead Stylist" class="cover-top" fetchpriority="high">
+              <img src="assets/images/founder-portrait.jpg" alt="Artcity Salon Founder and Lead Stylist" class="cover-top" fetchpriority="high" width="750" height="840">
             </div>
             <div class="card-bar">
               <span>Artcity Salon</span>
@@ -152,14 +155,14 @@
           </div>
 
           <div class="cover-logo-wrap tilt-card reveal-scale" data-delay="2">
-            <img src="assets/logo/artcity-logo.png" alt="Artcity Unisex Salon Crest" class="cover-logo">
+            <img src="assets/logo/artcity-logo.png" alt="Artcity Unisex Salon Crest" class="cover-logo" width="280" height="280">
           </div>
         </div>
 
         <div class="cover-photos">
           <div class="cover-photo-card cover-photo-main tilt-card reveal-curtain" data-parallax="0.04">
             <div class="img-frame cover-img-box lightbox-trigger" data-caption="Artcity Unisex Salon — Illuminated Studio Exterior">
-              <img src="assets/images/studio-storefront.jpg" alt="Artcity Unisex Salon Storefront" class="cover-img">
+              <img src="assets/images/studio-storefront.jpg" alt="Artcity Unisex Salon Storefront" class="cover-img" width="616" height="840">
             </div>
             <div class="card-bar">
               <span>Our Salon Studio</span>
@@ -168,7 +171,7 @@
 
           <div class="cover-photo-card cover-photo-side tilt-card reveal-curtain" data-delay="1" data-parallax="-0.03">
             <div class="img-frame cover-img-box lightbox-trigger" data-caption="Pro Grooming & Precision Styling at Artcity">
-              <img src="assets/images/pro-grooming-barber.jpg" alt="Men's Grooming at Artcity Salon" class="cover-top">
+              <img src="assets/images/pro-grooming-barber.jpg" alt="Men's Grooming at Artcity Salon" class="cover-top" width="432" height="540">
             </div>
             <div class="card-bar">
               <span>Pro Grooming</span>
@@ -270,7 +273,7 @@
 
         <div class="toc-bottom reveal-up">
           <div class="toc-studio-img lightbox-trigger" data-caption="Our Teal & Gold Nail Studio Bar">
-            <img src="assets/images/studio-nail-bar.jpg" alt="Artcity Nail Bar" class="cover-img">
+            <img src="assets/images/studio-nail-bar.jpg" alt="Artcity Nail Bar" class="cover-img" width="405" height="540">
           </div>
           <div class="toc-offer-card tilt-card">
             <div class="offer-eyebrow">Exclusive Deals &#10022;</div>
@@ -310,27 +313,27 @@
 
         <div class="gallery-grid-3 stagger-group">
           <figure class="photo-card tilt-card reveal-curtain lightbox-trigger" data-caption="French Art — Burgundy heart tips">
-            <div class="img-frame ratio-45"><img src="assets/images/nail-french-art.jpg" alt="French Heart Nail Art" class="cover-img"></div>
+            <div class="img-frame ratio-45"><img src="assets/images/nail-french-art.jpg" alt="French Heart Nail Art" class="cover-img" width="443" height="540"></div>
             <figcaption class="photo-cap"><strong>French Art</strong><span>Burgundy heart tips</span></figcaption>
           </figure>
           <figure class="photo-card tilt-card reveal-curtain lightbox-trigger" data-caption="Cat-Eye — Glossy velvet finish">
-            <div class="img-frame ratio-45"><img src="assets/images/nail-cat-eye.jpg" alt="Cat-Eye Extensions" class="cover-img"></div>
+            <div class="img-frame ratio-45"><img src="assets/images/nail-cat-eye.jpg" alt="Cat-Eye Extensions" class="cover-img" width="484" height="540"></div>
             <figcaption class="photo-cap"><strong>Cat-Eye</strong><span>Glossy velvet finish</span></figcaption>
           </figure>
           <figure class="photo-card tilt-card reveal-curtain lightbox-trigger" data-caption="Nail Bar — Our signature studio">
-            <div class="img-frame ratio-45"><img src="assets/images/studio-nail-bar.jpg" alt="Nail Studio Bar" class="cover-img"></div>
+            <div class="img-frame ratio-45"><img src="assets/images/studio-nail-bar.jpg" alt="Nail Studio Bar" class="cover-img" width="405" height="540"></div>
             <figcaption class="photo-cap"><strong>Nail Bar</strong><span>Our signature studio</span></figcaption>
           </figure>
           <figure class="photo-card tilt-card reveal-curtain lightbox-trigger" data-caption="Gold Foil — Rose gloss accents">
-            <div class="img-frame ratio-45"><img src="assets/images/nail-gold-foil.jpg" alt="Rose Gold Foil Nails" class="cover-img"></div>
+            <div class="img-frame ratio-45"><img src="assets/images/nail-gold-foil.jpg" alt="Rose Gold Foil Nails" class="cover-img" width="405" height="540"></div>
             <figcaption class="photo-cap"><strong>Gold Foil</strong><span>Rose gloss accents</span></figcaption>
           </figure>
           <figure class="photo-card tilt-card reveal-curtain lightbox-trigger" data-caption="Floral Glam — 3D gold rim style">
-            <div class="img-frame ratio-45"><img src="assets/images/nail-floral-glam.jpg" alt="Floral Rim Nails" class="cover-img"></div>
+            <div class="img-frame ratio-45"><img src="assets/images/nail-floral-glam.jpg" alt="Floral Rim Nails" class="cover-img" width="540" height="540"></div>
             <figcaption class="photo-cap"><strong>Floral Glam</strong><span>3D gold rim style</span></figcaption>
           </figure>
           <figure class="photo-card tilt-card reveal-curtain lightbox-trigger" data-caption="Spa Lounge — Wash & pedicure zone">
-            <div class="img-frame ratio-45"><img src="assets/images/studio-spa-lounge.jpg" alt="Spa & Pedicure Lounge" class="cover-img"></div>
+            <div class="img-frame ratio-45"><img src="assets/images/studio-spa-lounge.jpg" alt="Spa & Pedicure Lounge" class="cover-img" width="405" height="540"></div>
             <figcaption class="photo-cap"><strong>Spa Lounge</strong><span>Wash &amp; pedicure zone</span></figcaption>
           </figure>
         </div>
@@ -364,27 +367,27 @@
 
         <div class="gallery-grid-3 stagger-group">
           <figure class="photo-card tilt-card reveal-curtain lightbox-trigger" data-caption="Fade & Beard — Precision blend & sculpting">
-            <div class="img-frame ratio-45"><img src="assets/images/men-fade-beard.jpg" alt="Men's Skin Fade and Beard" class="cover-img pos-20"></div>
+            <div class="img-frame ratio-45"><img src="assets/images/men-fade-beard.jpg" alt="Men's Skin Fade and Beard" class="cover-img pos-20" width="392" height="540"></div>
             <figcaption class="photo-cap"><strong>Fade &amp; Beard</strong><span>Precision blend &amp; sculpting</span></figcaption>
           </figure>
           <figure class="photo-card tilt-card reveal-curtain lightbox-trigger" data-caption="Side Taper — Clean line-up & volume">
-            <div class="img-frame ratio-45"><img src="assets/images/men-side-taper.jpg" alt="Men's Side Taper Fade" class="cover-img pos-15"></div>
+            <div class="img-frame ratio-45"><img src="assets/images/men-side-taper.jpg" alt="Men's Side Taper Fade" class="cover-img pos-15" width="360" height="540"></div>
             <figcaption class="photo-cap"><strong>Side Taper</strong><span>Clean line-up &amp; volume</span></figcaption>
           </figure>
           <figure class="photo-card tilt-card reveal-curtain lightbox-trigger" data-caption="Pro Styling — Expert clipper craft">
-            <div class="img-frame ratio-45"><img src="assets/images/pro-grooming-barber.jpg" alt="Pro Barber Styling" class="cover-top"></div>
+            <div class="img-frame ratio-45"><img src="assets/images/pro-grooming-barber.jpg" alt="Pro Barber Styling" class="cover-top" width="432" height="540"></div>
             <figcaption class="photo-cap"><strong>Pro Styling</strong><span>Expert clipper craft</span></figcaption>
           </figure>
           <figure class="photo-card tilt-card reveal-curtain lightbox-trigger" data-caption="Men's Facial — Deep cleanse & skin glow">
-            <div class="img-frame ratio-45"><img src="assets/images/men-facial.jpg" alt="Men's Facial Treatment" class="cover-img"></div>
+            <div class="img-frame ratio-45"><img src="assets/images/men-facial.jpg" alt="Men's Facial Treatment" class="cover-img" width="540" height="359"></div>
             <figcaption class="photo-cap"><strong>Men&rsquo;s Facial</strong><span>Deep cleanse &amp; skin glow</span></figcaption>
           </figure>
           <figure class="photo-card tilt-card reveal-curtain lightbox-trigger" data-caption="Waxing Care — Smooth hygienic finish">
-            <div class="img-frame ratio-45"><img src="assets/images/men-waxing-care.jpg" alt="Waxing Care" class="cover-img"></div>
+            <div class="img-frame ratio-45"><img src="assets/images/men-waxing-care.jpg" alt="Waxing Care" class="cover-img" width="540" height="304"></div>
             <figcaption class="photo-cap"><strong>Waxing Care</strong><span>Smooth hygienic finish</span></figcaption>
           </figure>
           <figure class="photo-card tilt-card reveal-curtain lightbox-trigger" data-caption="Studio Lounge — Modern styling stations">
-            <div class="img-frame ratio-45"><img src="assets/images/studio-styling-chairs.jpg" alt="Grooming Lounge Stations" class="cover-img"></div>
+            <div class="img-frame ratio-45"><img src="assets/images/studio-styling-chairs.jpg" alt="Grooming Lounge Stations" class="cover-img" width="405" height="540"></div>
             <figcaption class="photo-cap"><strong>Studio Lounge</strong><span>Modern styling stations</span></figcaption>
           </figure>
         </div>
@@ -424,51 +427,51 @@
 
         <div class="gallery-grid-4 stagger-group" id="womensGrid">
           <figure class="photo-card card-dark tilt-card reveal-curtain lightbox-trigger" data-category="bridal" data-caption="Bridal Glam — Classic red bridal look">
-            <div class="img-frame ratio-45"><img src="assets/images/women-bridal-glam.jpg" alt="Red Bridal Makeup" class="cover-img pos-15"></div>
+            <div class="img-frame ratio-45"><img src="assets/images/women-bridal-glam.jpg" alt="Red Bridal Makeup" class="cover-img pos-15" width="359" height="540"></div>
             <figcaption class="photo-cap"><strong>Bridal Glam</strong><span>Classic red bridal</span></figcaption>
           </figure>
           <figure class="photo-card card-dark tilt-card reveal-curtain lightbox-trigger" data-category="bridal" data-caption="Kundan Glam — Soft shimmer eye look">
-            <div class="img-frame ratio-45"><img src="assets/images/women-kundan-glam.jpg" alt="Kundan Bridal Makeup" class="cover-top"></div>
+            <div class="img-frame ratio-45"><img src="assets/images/women-kundan-glam.jpg" alt="Kundan Bridal Makeup" class="cover-top" width="425" height="540"></div>
             <figcaption class="photo-cap"><strong>Kundan Glam</strong><span>Soft shimmer eyes</span></figcaption>
           </figure>
           <figure class="photo-card card-dark tilt-card reveal-curtain lightbox-trigger" data-category="bridal" data-caption="Pink Bridal — Timeless festive look">
-            <div class="img-frame ratio-45"><img src="assets/images/women-pink-bridal.jpg" alt="Pink Bridal Makeup" class="cover-img pos-20"></div>
+            <div class="img-frame ratio-45"><img src="assets/images/women-pink-bridal.jpg" alt="Pink Bridal Makeup" class="cover-img pos-20" width="246" height="540"></div>
             <figcaption class="photo-cap"><strong>Pink Bridal</strong><span>Timeless festive look</span></figcaption>
           </figure>
           <figure class="photo-card card-dark tilt-card reveal-curtain lightbox-trigger" data-category="bridal" data-caption="Festive Look — Aqua bridal radiance">
-            <div class="img-frame ratio-45"><img src="assets/images/women-festive-look.jpg" alt="Festive Aqua Bridal" class="cover-img pos-15"></div>
+            <div class="img-frame ratio-45"><img src="assets/images/women-festive-look.jpg" alt="Festive Aqua Bridal" class="cover-img pos-15" width="540" height="540"></div>
             <figcaption class="photo-cap"><strong>Festive Look</strong><span>Aqua bridal radiance</span></figcaption>
           </figure>
           <figure class="photo-card card-dark tilt-card reveal-curtain lightbox-trigger" data-category="hair" data-caption="Wine Colour — Glossy burgundy waves">
-            <div class="img-frame ratio-45"><img src="assets/images/women-wine-colour.jpg" alt="Wine Burgundy Hair Colour" class="cover-img pos-25"></div>
+            <div class="img-frame ratio-45"><img src="assets/images/women-wine-colour.jpg" alt="Wine Burgundy Hair Colour" class="cover-img pos-25" width="316" height="540"></div>
             <figcaption class="photo-cap"><strong>Wine Colour</strong><span>Glossy burgundy waves</span></figcaption>
           </figure>
           <figure class="photo-card card-dark tilt-card reveal-curtain lightbox-trigger" data-category="hair" data-caption="Hair Styling — Beaded braided waves">
-            <div class="img-frame ratio-45"><img src="assets/images/women-hair-styling.jpg" alt="Beaded Braid Styling" class="cover-img pos-16"></div>
+            <div class="img-frame ratio-45"><img src="assets/images/women-hair-styling.jpg" alt="Beaded Braid Styling" class="cover-img pos-16" width="246" height="540"></div>
             <figcaption class="photo-cap"><strong>Hair Styling</strong><span>Beaded braided waves</span></figcaption>
           </figure>
           <figure class="photo-card card-dark tilt-card reveal-curtain lightbox-trigger" data-category="hair" data-caption="Layer Cut — Soft caramel finish">
-            <div class="img-frame ratio-45"><img src="assets/images/women-layer-cut.jpg" alt="Caramel Layer Cut" class="cover-img pos-16"></div>
+            <div class="img-frame ratio-45"><img src="assets/images/women-layer-cut.jpg" alt="Caramel Layer Cut" class="cover-img pos-16" width="246" height="540"></div>
             <figcaption class="photo-cap"><strong>Layer Cut</strong><span>Soft caramel finish</span></figcaption>
           </figure>
           <figure class="photo-card card-dark tilt-card reveal-curtain lightbox-trigger" data-category="hair" data-caption="Floral Braid — Delicate pearl accents">
-            <div class="img-frame ratio-45"><img src="assets/images/women-floral-braid.jpg" alt="Floral Hair Braid" class="cover-img pos-20"></div>
+            <div class="img-frame ratio-45"><img src="assets/images/women-floral-braid.jpg" alt="Floral Hair Braid" class="cover-img pos-20" width="304" height="540"></div>
             <figcaption class="photo-cap"><strong>Floral Braid</strong><span>Delicate pearl accents</span></figcaption>
           </figure>
           <figure class="photo-card card-dark tilt-card reveal-curtain lightbox-trigger" data-category="bridal" data-caption="Soft Glam — Natural glowing finish">
-            <div class="img-frame ratio-45"><img src="assets/images/women-soft-glam.jpg" alt="Soft Glam Makeup" class="cover-img pos-18"></div>
+            <div class="img-frame ratio-45"><img src="assets/images/women-soft-glam.jpg" alt="Soft Glam Makeup" class="cover-img pos-18" width="246" height="540"></div>
             <figcaption class="photo-cap"><strong>Soft Glam</strong><span>Natural glowing finish</span></figcaption>
           </figure>
           <figure class="photo-card card-dark tilt-card reveal-curtain lightbox-trigger" data-category="bridal" data-caption="Party Makeup — Smoky festive eyes">
-            <div class="img-frame ratio-45"><img src="assets/images/women-party-makeup.jpg" alt="Saree Party Makeup" class="cover-img pos-15"></div>
+            <div class="img-frame ratio-45"><img src="assets/images/women-party-makeup.jpg" alt="Saree Party Makeup" class="cover-img pos-15" width="480" height="540"></div>
             <figcaption class="photo-cap"><strong>Party Makeup</strong><span>Smoky festive eyes</span></figcaption>
           </figure>
           <figure class="photo-card card-dark tilt-card reveal-curtain lightbox-trigger" data-category="nails" data-caption="Teal Nails — Spotted almond tips">
-            <div class="img-frame ratio-45"><img src="assets/images/women-teal-nails.jpg" alt="Teal Nail Art" class="cover-img"></div>
+            <div class="img-frame ratio-45"><img src="assets/images/women-teal-nails.jpg" alt="Teal Nail Art" class="cover-img" width="432" height="540"></div>
             <figcaption class="photo-cap"><strong>Teal Nails</strong><span>Spotted almond tips</span></figcaption>
           </figure>
           <figure class="photo-card card-dark tilt-card reveal-curtain lightbox-trigger" data-category="nails" data-caption="Glitter Nails — Mocha & gold tips">
-            <div class="img-frame ratio-45"><img src="assets/images/women-glitter-nails.jpg" alt="Mocha Glitter Nails" class="cover-img"></div>
+            <div class="img-frame ratio-45"><img src="assets/images/women-glitter-nails.jpg" alt="Mocha Glitter Nails" class="cover-img" width="304" height="540"></div>
             <figcaption class="photo-cap"><strong>Glitter Nails</strong><span>Mocha &amp; gold tips</span></figcaption>
           </figure>
         </div>
@@ -501,7 +504,7 @@
         <div class="featured-grid stagger-group">
           <article class="featured-card tilt-card reveal-curtain">
             <div class="img-frame ratio-43 lightbox-trigger" data-caption="Bridal & Party Makeup — Starting from ₹4,999">
-              <img src="assets/images/featured-bridal.jpg" alt="Bridal and Party Makeup" class="cover-top">
+              <img src="assets/images/featured-bridal.jpg" alt="Bridal and Party Makeup" class="cover-top" width="540" height="540">
             </div>
             <div class="featured-body">
               <div class="featured-meta">
@@ -514,7 +517,7 @@
 
           <article class="featured-card tilt-card reveal-curtain">
             <div class="img-frame ratio-43 lightbox-trigger" data-caption="Nail Art — Starting from ₹499">
-              <img src="assets/images/featured-nail-art.jpg" alt="Nail Art" class="cover-img">
+              <img src="assets/images/featured-nail-art.jpg" alt="Nail Art" class="cover-img" width="405" height="540">
             </div>
             <div class="featured-body">
               <div class="featured-meta">
@@ -527,7 +530,7 @@
 
           <article class="featured-card tilt-card reveal-curtain">
             <div class="img-frame ratio-43 lightbox-trigger" data-caption="Hair Care — Starting from ₹499">
-              <img src="assets/images/featured-hair-care.jpg" alt="Hair Care" class="cover-top">
+              <img src="assets/images/featured-hair-care.jpg" alt="Hair Care" class="cover-top" width="351" height="540">
             </div>
             <div class="featured-body">
               <div class="featured-meta">
@@ -540,7 +543,7 @@
 
           <article class="featured-card tilt-card reveal-curtain">
             <div class="img-frame ratio-43 lightbox-trigger" data-caption="Threading & Waxing — Starting from ₹49">
-              <img src="assets/images/featured-threading-waxing.jpg" alt="Threading and Waxing" class="cover-img">
+              <img src="assets/images/featured-threading-waxing.jpg" alt="Threading and Waxing" class="cover-img" width="840" height="630">
             </div>
             <div class="featured-body">
               <div class="featured-meta">
@@ -616,15 +619,15 @@
 
         <div class="portraits-grid stagger-group">
           <figure class="portrait-card tilt-card reveal-curtain lightbox-trigger" data-caption="Glam Makeup Look — Satisfied Client">
-            <div class="img-frame ratio-45"><img src="assets/images/client-glam-makeup.jpg" alt="Satisfied Makeup Client" class="cover-img pos-32"></div>
+            <div class="img-frame ratio-45"><img src="assets/images/client-glam-makeup.jpg" alt="Satisfied Makeup Client" class="cover-img pos-32" width="246" height="540"></div>
             <figcaption class="portrait-cap">Glam Makeup Look</figcaption>
           </figure>
           <figure class="portrait-card tilt-card reveal-curtain lightbox-trigger" data-caption="Festive Bridal Glow — Satisfied Client">
-            <div class="img-frame ratio-45"><img src="assets/images/client-bridal-glow.jpg" alt="Satisfied Bridal Client" class="cover-img pos-14"></div>
+            <div class="img-frame ratio-45"><img src="assets/images/client-bridal-glow.jpg" alt="Satisfied Bridal Client" class="cover-img pos-14" width="246" height="540"></div>
             <figcaption class="portrait-cap">Festive Bridal Glow</figcaption>
           </figure>
           <figure class="portrait-card tilt-card reveal-curtain lightbox-trigger" data-caption="Soft Wave Highlights — Satisfied Client">
-            <div class="img-frame ratio-45"><img src="assets/images/client-soft-waves.jpg" alt="Satisfied Hair Colour Client" class="cover-img pos-50"></div>
+            <div class="img-frame ratio-45"><img src="assets/images/client-soft-waves.jpg" alt="Satisfied Hair Colour Client" class="cover-img pos-50" width="246" height="540"></div>
             <figcaption class="portrait-cap">Soft Wave Highlights</figcaption>
           </figure>
         </div>
@@ -884,7 +887,7 @@
 
         <div class="chem-feature reveal-up" data-delay="2">
           <div class="img-frame chem-feature-img lightbox-trigger" data-caption="Hair Polishing — Glossy Smooth Finish">
-            <img src="assets/images/hair-polishing.jpg" alt="Smooth Glossy Hair Polishing" class="cover-top">
+            <img src="assets/images/hair-polishing.jpg" alt="Smooth Glossy Hair Polishing" class="cover-top" width="446" height="540">
           </div>
           <div class="chem-feature-body">
             <div class="eyebrow-pill pill-dark">Expert Care &#10022;</div>
@@ -925,7 +928,7 @@
 
         <div class="contact-center">
           <div class="contact-logo tilt-card reveal-scale">
-            <img src="assets/logo/artcity-logo.png" alt="Artcity Salon Logo">
+            <img src="assets/logo/artcity-logo.png" alt="Artcity Salon Logo" width="280" height="280">
           </div>
 
           <div class="eyebrow-pill reveal-up" data-delay="1">Artcity Unisex Salon &#10022;</div>
@@ -985,6 +988,6 @@
   <!-- Copy Notification Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite">Copied!</div>
 
-  <script src="js/app.js"></script>
+  <script src="js/app.js" defer></script>
 </body>
 </html>
