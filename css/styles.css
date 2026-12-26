@@ -1553,10 +1553,15 @@ body.js-anim .line-inner:not(.in) {
   transform: translateY(28%);
 }
 
-body.js-anim .reveal-up:not(.in),
-body.js-anim .reveal-curtain:not(.in) {
+/* Photo cards are always visible instantly on scroll (no blank fade-in lag) */
+body.js-anim .reveal-up:not(.in) {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(14px);
+}
+
+body.js-anim .reveal-curtain:not(.in) {
+  opacity: 1;
+  transform: none;
 }
 
 body.js-anim .reveal-fade:not(.in) {
