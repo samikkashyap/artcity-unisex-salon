@@ -220,6 +220,7 @@ body.cursor-view .cursor-text {
 }
 
 /* ==================== STICKY NAVIGATION ==================== */
+/* Solid fast navbar (removed heavy backdrop-filter blur for instant scroll FPS) */
 .site-nav {
   position: fixed;
   top: 0;
@@ -231,11 +232,9 @@ body.cursor-view .cursor-text {
   align-items: center;
   justify-content: space-between;
   padding: 0 clamp(18px, 4vw, 56px);
-  background: rgba(27, 21, 19, 0.86);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(27, 21, 19, 0.96);
   border-bottom: 1px solid rgba(220, 174, 179, 0.18);
-  transition: background-color 0.35s ease, box-shadow 0.35s ease;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .site-nav.scrolled {
@@ -603,16 +602,15 @@ body.cursor-view .cursor-text {
 .ratio-45 { aspect-ratio: 4 / 5; }
 .ratio-43 { aspect-ratio: 4 / 3; }
 
-/* Specular Sheen for Tilt Cards */
+/* Lightweight Card Lift (removed heavy 3D perspective/will-change) */
 .tilt-card {
   position: relative;
-  transform-style: preserve-3d;
-  transition: transform 0.35s var(--ease-snap), box-shadow 0.35s ease;
-  will-change: transform;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .tilt-card:hover {
-  box-shadow: 0 22px 44px rgba(20, 15, 13, 0.22);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(20, 15, 13, 0.18);
 }
 
 /* ==================== 01: INTRO / ABOUT ==================== */
@@ -1531,7 +1529,7 @@ body.cursor-view .cursor-text {
   transform: translateX(-50%) translateY(0);
 }
 
-/* ==================== SCROLL REVEAL ANIMATIONS ==================== */
+/* ==================== LIGHTWEIGHT SCROLL REVEALS ==================== */
 .line-mask {
   display: block;
   overflow: hidden;
@@ -1541,24 +1539,24 @@ body.cursor-view .cursor-text {
 .line-inner {
   display: inline-block;
   transform: translateY(0);
-  transition: transform 0.85s var(--ease-luxury);
+  transition: transform 0.45s var(--ease-luxury);
 }
 
 .reveal-up,
 .reveal-fade,
 .reveal-scale,
 .reveal-curtain {
-  transition: opacity 0.65s var(--ease-luxury), transform 0.8s var(--ease-luxury), clip-path 0.85s var(--ease-luxury);
+  transition: opacity 0.38s ease, transform 0.42s var(--ease-luxury);
 }
 
-/* Only animate from hidden when JS confirms motion controller is active */
 body.js-anim .line-inner:not(.in) {
-  transform: translateY(105%);
+  transform: translateY(28%);
 }
 
-body.js-anim .reveal-up:not(.in) {
+body.js-anim .reveal-up:not(.in),
+body.js-anim .reveal-curtain:not(.in) {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(18px);
 }
 
 body.js-anim .reveal-fade:not(.in) {
@@ -1567,18 +1565,11 @@ body.js-anim .reveal-fade:not(.in) {
 
 body.js-anim .reveal-scale:not(.in) {
   opacity: 0;
-  transform: scale(0.88);
-}
-
-body.js-anim .reveal-curtain:not(.in) {
-  opacity: 0.01;
-  clip-path: inset(0 0 18% 0);
-  transform: translateY(22px);
+  transform: scale(0.94);
 }
 
 .in {
   opacity: 1;
-  clip-path: inset(0 0 0% 0);
   transform: none;
 }
 
