@@ -1187,6 +1187,89 @@ button {
   color: var(--muted-light);
 }
 
+/* ==================== 12: HAIR EXTENSIONS MENU ==================== */
+.ext-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: clamp(24px, 4vw, 44px);
+  align-items: start;
+}
+
+.ext-tables {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ext-card {
+  background: #f5efeb;
+  border-top: 5px solid var(--espresso);
+  padding: 20px 24px 16px;
+}
+
+.ext-refill-card {
+  border-top-color: var(--rose);
+}
+
+.ext-head-row,
+.ext-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  align-items: baseline;
+  gap: 12px;
+  padding: 11px 6px;
+}
+
+.ext-head-row {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #9e6069;
+  border-bottom: 2px solid var(--espresso);
+  padding-top: 4px;
+}
+
+.ext-head-row span:nth-child(2),
+.ext-head-row span:nth-child(3),
+.ext-row span:nth-child(2),
+.ext-row span:nth-child(3) {
+  text-align: right;
+}
+
+.ext-row {
+  font-size: clamp(16px, 1.7vw, 20px);
+  color: var(--espresso);
+  border-bottom: 1px solid #d4c6bf;
+  transition: background-color 0.2s ease, padding-left 0.2s ease;
+}
+
+.ext-row:hover {
+  background: rgba(180, 120, 128, 0.1);
+  padding-left: 12px;
+}
+
+.ext-photo-card {
+  background: var(--espresso);
+  padding: 10px 10px 0;
+  cursor: pointer;
+}
+
+.ext-img-wrap {
+  aspect-ratio: 3 / 4;
+}
+
+@media (max-width: 820px) {
+  .ext-layout {
+    grid-template-columns: 1fr;
+  }
+  .ext-photo-card {
+    max-width: 380px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
 /* ==================== 12: CONTACT ==================== */
 .contact-center {
   flex: 1;
@@ -1213,51 +1296,24 @@ button {
   color: #463a35;
 }
 
-.discount-banner {
+.poster-card {
   margin-top: 24px;
+  width: min(100%, 380px);
   background: var(--espresso);
-  color: var(--rose-light);
-  padding: 12px 26px;
-  border-radius: 28px;
-  font-family: var(--font-display);
-  font-size: clamp(18px, 2.2vw, 24px);
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
+  padding: 10px;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.qr-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 24px;
-  margin-top: 22px;
+.poster-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(20, 15, 13, 0.22);
 }
 
-.qr-card {
-  background: var(--espresso);
-  padding: 14px 14px 12px;
-  text-align: center;
-  width: 196px;
-}
-
-.qr-img-wrap {
-  background: #ffffff;
-  padding: 8px;
-}
-
-.qr-img-wrap img {
+.poster-card img {
   width: 100%;
   height: auto;
   display: block;
-}
-
-.qr-label {
-  margin-top: 10px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--rose-light);
 }
 
 .contact-box {
